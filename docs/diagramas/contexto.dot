@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=.2, nodesep=.25, ranksep=.5, fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin=.12];
+edge [fontname="DejaVu Sans", fontsize=8, color="#526575"];
+cliente [label="Cliente corporativo\n[Persona]", fillcolor="#dcecf5"];
+conductor [label="Conductor\n[Persona]", fillcolor="#dcecf5"];
+operador [label="Operador de despacho\n[Persona]", fillcolor="#dcecf5"];
+sri [label="SRI\n[Sistema externo / SPOF funcional]", fillcolor="#fbe4dc"];
+pagos [label="Pasarela de pagos\n[Sistema externo / SPOF funcional]", fillcolor="#fbe4dc"];
+mapas [label="Proveedor de mapas\n[Sistema externo / SPOF funcional]", fillcolor="#fbe4dc"];
+sys [label="LogiAndes\n[Sistema de software / AWS]", fillcolor="#b8d9d3"];
+cliente -> sys [label="Crea y consulta pedidos\nHTTPS"];
+conductor -> sys [label="Reporta GPS y entregas\nHTTPS"];
+operador -> sys [label="Asigna rutas\nHTTPS"];
+sys -> sri [label="Autoriza comprobantes\nHTTPS/SOAP"];
+sys -> pagos [label="Procesa cobros\nHTTPS"];
+sys -> mapas [label="Calcula rutas\nHTTPS"];
+}

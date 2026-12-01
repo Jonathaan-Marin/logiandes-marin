@@ -1,0 +1,47 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=.2, nodesep=.25, ranksep=.5, fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin=.12];
+edge [fontname="DejaVu Sans", fontsize=8, color="#526575"];
+cliente [label="Cliente corporativo\n[Persona]", fillcolor="#dcecf5"];
+conductor [label="Conductor\n[Persona]", fillcolor="#dcecf5"];
+operador [label="Operador de despacho\n[Persona]", fillcolor="#dcecf5"];
+sri [label="SRI\n[Sistema externo / SPOF funcional]", fillcolor="#fbe4dc"];
+pagos [label="Pasarela de pagos\n[Sistema externo / SPOF funcional]", fillcolor="#fbe4dc"];
+mapas [label="Proveedor de mapas\n[Sistema externo / SPOF funcional]", fillcolor="#fbe4dc"];
+subgraph cluster_cloud { label="LogiAndes | AWS región primaria multizona + DR"; color="#397b80";
+entrada [label="Entrada\n[Contenedor: ALB + WAF]\n[R]", fillcolor="#d9eee5"];
+portal [label="Portal\n[Contenedor: React / ECS]\n[R]", fillcolor="#d9eee5"];
+ped [label="Pedidos y despacho\n[Contenedor: Java / ECS]\n[R]", fillcolor="#d9eee5"];
+gps [label="Rastreo\n[Contenedor: Java / ECS]\n[R]", fillcolor="#d9eee5"];
+fac [label="Facturación\n[Contenedor: Java / ECS]\n[R]", fillcolor="#d9eee5"];
+db [label="Base transaccional\n[Contenedor: RDS PostgreSQL Multi-AZ]\n[R]", fillcolor="#d9eee5"];
+track [label="Datos GPS\n[Contenedor: DynamoDB]\n[R]", fillcolor="#d9eee5"];
+queue [label="Cola y DLQ\n[Contenedor: SQS]\n[R]", fillcolor="#d9eee5"];
+obj [label="Documentos\n[Contenedor: S3 versionado]\n[R]", fillcolor="#d9eee5"];
+dr [label="Recuperación regional\n[Contenedor: RDS réplica / ECS / copias]\n[P]", fillcolor="#fff0ce"];
+obs [label="Observabilidad\n[Contenedor: CloudWatch]\n[R]", fillcolor="#d9eee5"];
+}
+cliente -> entrada [label="Pedidos / consultas\nHTTPS"];
+conductor -> entrada [label="GPS / entregas\nHTTPS"];
+operador -> entrada [label="Despacho\nHTTPS"];
+entrada -> portal [label="Web\nHTTPS"];
+entrada -> ped [label="API\nHTTPS"];
+entrada -> gps [label="API GPS\nHTTPS"];
+portal -> entrada [label="Consume API\nHTTPS"];
+ped -> db [label="Pedidos / outbox\nSQL/TLS"];
+ped -> queue [label="Publica outbox\nHTTPS"];
+gps -> track [label="Posiciones\nHTTPS"];
+ped -> obj [label="Entrega\nHTTPS"];
+ped -> mapas [label="Rutas / fallback\nHTTPS"];
+fac -> queue [label="Consume / confirma\nHTTPS"];
+fac -> db [label="Estado / idempotencia\nSQL/TLS"];
+fac -> sri [label="Autoriza\nHTTPS/SOAP"];
+fac -> pagos [label="Cobra / concilia\nHTTPS"];
+fac -> obj [label="XML / PDF\nHTTPS"];
+db -> dr [label="Réplica asíncrona\nTLS"];
+track -> dr [label="Replicación\nHTTPS"];
+obj -> dr [label="Copia versionada\nHTTPS"];
+ped -> obs [label="Métricas\nHTTPS"];
+gps -> obs [label="Métricas\nHTTPS"];
+fac -> obs [label="Métricas\nHTTPS"];
+}
