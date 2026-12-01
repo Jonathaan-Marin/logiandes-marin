@@ -1,0 +1,4 @@
+title = "LogiAndes - Security Scan"
+
+[extend]
+useDefault = true
