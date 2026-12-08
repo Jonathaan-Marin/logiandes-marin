@@ -14,9 +14,11 @@ Ruta A: Patroni + etcd sobre maquinas virtuales AWS.
 - VPC: 10.0.0.0/16.
 - Datos A: 10.0.21.0/24.
 - Datos B: 10.0.22.0/24.
+- Datos C: 10.0.23.0/24.
 
 ## Objetivos
 - RTO: <= 30 minutos.
 - RPO: <= 1 minuto.
 - Comparar replicacion asincrona y sincrona ANY 1.
 - Validar respaldo continuo y restauracion PITR.
+
