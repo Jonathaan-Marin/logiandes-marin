@@ -35,3 +35,14 @@ secrets.yaml
 *.log
 .DS_Store
 Thumbs.db
+
+# Tarea 3 - PostgreSQL y respaldos
+*.secret
+*.secrets
+*.crt.key
+*.local.yml
+*.local.conf
+.pgpass
+data/secrets/
+data/certs/private/
+data/backups/
