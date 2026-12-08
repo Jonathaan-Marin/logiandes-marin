@@ -26,7 +26,7 @@ locals {
     }
 
     db-01 = {
-      type      = "t3.medium"
+      type      = "t3.small"
       subnet_id = var.data_subnet_ids[0]
       sg_id     = var.data_sg_id
       ip        = "10.0.21.10"
@@ -35,7 +35,7 @@ locals {
     }
 
     db-02 = {
-      type      = "t3.medium"
+      type      = "t3.small"
       subnet_id = var.data_subnet_ids[1]
       sg_id     = var.data_sg_id
       ip        = "10.0.22.10"
@@ -44,7 +44,7 @@ locals {
     }
 
     db-03 = {
-      type      = "t3.medium"
+      type      = "t3.small"
       subnet_id = var.data_subnet_ids[2]
       sg_id     = var.data_sg_id
       ip        = "10.0.23.10"
@@ -97,5 +97,6 @@ resource "aws_instance" "nodes" {
     Name = "logiandes-tarea3-${each.key}"
   })
 }
+
 
 
