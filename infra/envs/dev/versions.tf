@@ -1,1 +1,1 @@
-terraform { required_version = ">= 1.8.0" }
+terraform { required_version = ">= 1.10.0" }
