@@ -46,3 +46,18 @@ Thumbs.db
 data/secrets/
 data/certs/private/
 data/backups/
+
+# Tarea 4 - Storage security
+/storage/secrets/
+/storage/tls/private/
+/storage/vault/data/
+/storage/vault/init.json
+/storage/vault/unseal*
+/storage/vault/root-token*
+/storage/kes/credentials*
+*.dpapi
+*.pfx
+*.p12
+*.local.json
+*.local.hcl
+*.local.env
