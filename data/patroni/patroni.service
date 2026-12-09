@@ -1,0 +1,18 @@
+[Unit]
+Description=Patroni PostgreSQL HA Cluster
+After=network-online.target etcd.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=postgres
+Group=postgres
+ExecStart=/opt/patroni/bin/patroni /etc/patroni/patroni.yml
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target
