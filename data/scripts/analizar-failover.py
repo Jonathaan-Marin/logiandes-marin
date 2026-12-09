@@ -25,7 +25,7 @@ errores = [r for r in filas if r["estado"] == "ERROR"]
 recuperadas = [
     r for r in acks
     if float(r["fin_monotonic"]) >= t0
-    and r["servidor"] != args.primario
+    and r["servidor"].split("/")[0] != args.primario
 ]
 
 dsn = (
@@ -76,3 +76,4 @@ if acks:
     latencias = sorted(float(r["latencia_ms"]) for r in acks)
     p95 = latencias[math.ceil(len(latencias) * 0.95) - 1]
     print(f"Latencia p95: {p95:.3f} ms")
+
