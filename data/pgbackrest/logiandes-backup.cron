@@ -1,0 +1,5 @@
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+
+0 7 * * 0 postgres /usr/local/bin/backup-automatico.sh full >> /var/log/pgbackrest/automatico.log 2>&1
+0 7 * * 1-6 postgres /usr/local/bin/backup-automatico.sh diff >> /var/log/pgbackrest/automatico.log 2>&1

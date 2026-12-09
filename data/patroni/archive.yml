@@ -1,0 +1,5 @@
+postgresql:
+  parameters:
+    archive_mode: "on"
+    archive_command: "pgbackrest --stanza=logiandes archive-push %p"
+    archive_timeout: 60s
