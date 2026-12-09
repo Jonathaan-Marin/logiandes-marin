@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780">
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+    <path d="M0 0 L8 4 L0 8 Z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="1200" height="780" fill="#ffffff"/>
+<g font-family="Arial" text-anchor="middle">
+  <text x="600" y="35" font-size="25" font-weight="bold" fill="#172554">LogiAndes - Alta disponibilidad PostgreSQL</text>
+  <rect x="25" y="60" width="1150" height="690" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="600" y="85" font-size="16" fill="#334155">AWS us-east-2 | VPC 10.0.0.0/16</text>
+
+  <rect x="65" y="110" width="250" height="85" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="190" y="140" font-size="17" font-weight="bold">Bastion SSH</text>
+  <text x="190" y="165" font-size="14">Subred publica</text>
+  <text x="190" y="183" font-size="13">10.0.1.10</text>
+
+  <rect x="425" y="110" width="350" height="120" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="600" y="138" font-size="18" font-weight="bold">HAProxy + cliente de pruebas</text>
+  <text x="600" y="162" font-size="14">Subred privada APP - 10.0.11.10</text>
+  <text x="600" y="185" font-size="14">RW: 5432 | RO: 5433</text>
+  <text x="600" y="208" font-size="13">TLS / SCRAM-SHA-256</text>
+
+  <rect x="65" y="325" width="310" height="170" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="220" y="352" font-size="15">AZ us-east-2a | 10.0.21.0/24</text>
+  <text x="220" y="382" font-size="20" font-weight="bold">DB-01 - Primario</text>
+  <text x="220" y="408" font-size="15">PostgreSQL 16 + Patroni</text>
+  <text x="220" y="432" font-size="14">etcd + pgBackRest</text>
+  <text x="220" y="460" font-size="14">10.0.21.10</text>
+
+  <rect x="445" y="325" width="310" height="170" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="600" y="352" font-size="15">AZ us-east-2b | 10.0.22.0/24</text>
+  <text x="600" y="382" font-size="20" font-weight="bold">DB-02 - Replica</text>
+  <text x="600" y="408" font-size="15">PostgreSQL 16 + Patroni</text>
+  <text x="600" y="432" font-size="14">etcd + pgBackRest</text>
+  <text x="600" y="460" font-size="14">10.0.22.10</text>
+
+  <rect x="825" y="325" width="310" height="170" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="980" y="352" font-size="15">AZ us-east-2c | 10.0.23.0/24</text>
+  <text x="980" y="382" font-size="20" font-weight="bold">DB-03 - Replica</text>
+  <text x="980" y="408" font-size="15">PostgreSQL 16 + Patroni</text>
+  <text x="980" y="432" font-size="14">etcd + pgBackRest</text>
+  <text x="980" y="460" font-size="14">10.0.23.10</text>
+
+  <rect x="425" y="610" width="350" height="100" rx="8" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="600" y="638" font-size="19" font-weight="bold">AWS S3</text>
+  <text x="600" y="664" font-size="14">Backups completos y diferenciales</text>
+  <text x="600" y="686" font-size="14">WAL continuo | AES-256-CBC</text>
+
+  <rect x="855" y="560" width="250" height="105" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-dasharray="6 4"/>
+  <text x="980" y="586" font-size="17" font-weight="bold">PITR temporal</text>
+  <text x="980" y="610" font-size="14">Directorio independiente</text>
+  <text x="980" y="632" font-size="14">Socket Unix / 5434</text>
+  <text x="980" y="652" font-size="12">Detenido tras validacion</text>
+
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M315 150 H425"/>
+    <path d="M520 230 V275 H220 V325"/>
+    <path d="M600 230 V325"/>
+    <path d="M680 230 V275 H980 V325"/>
+    <path d="M375 405 H445"/>
+    <path d="M220 495 V535 H980 V495"/>
+    <path d="M220 495 V585 H600 V610"/>
+    <path d="M775 660 H855"/>
+  </g>
+
+  <text x="600" y="264" font-size="13" fill="#334155">SQL 5432 / Health checks 8008</text>
+  <text x="600" y="526" font-size="14" fill="#334155">Replicacion sincrona ANY 1 - TLS</text>
+  <text x="600" y="552" font-size="13" fill="#334155">Quorum etcd: 3 nodos - mTLS 2379/2380</text>
+  <text x="360" y="577" font-size="13" fill="#334155">S3 Gateway Endpoint / HTTPS</text>
+</g>
+</svg>
