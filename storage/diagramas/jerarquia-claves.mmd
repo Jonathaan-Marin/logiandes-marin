@@ -1,0 +1,25 @@
+flowchart TB
+    SEAL["Proteccion seal/unseal"]
+    VAULT["Vault Raft - KV v2"]
+    KES["KES - interfaz KMS"]
+
+    SEAL --> VAULT
+    VAULT --> KES
+
+    KES --> KI["clave-minio-interna"]
+    KES --> KR["clave-respaldos"]
+    KES --> KD["clave-documentos"]
+    KES --> KD2["clave-documentos-2"]
+    KES --> KE["clave-evidencias"]
+
+    KR --> DR["DEK por objeto"]
+    KD --> DD["DEK objetos anteriores"]
+    KD2 --> DD2["DEK objetos nuevos"]
+    KE --> DE["DEK por objeto"]
+
+    DR --> BR["pg-backups"]
+    DD --> BD["documentos"]
+    DD2 --> BD
+    DE --> BE["evidencias"]
+
+    PG["pgBackRest AES-256-CBC"] --> BR

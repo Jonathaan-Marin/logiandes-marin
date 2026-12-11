@@ -1,0 +1,30 @@
+{
+    "Version":  "2012-10-17",
+    "Statement":  [
+                      {
+                          "Effect":  "Allow",
+                          "Resource":  [
+                                           "arn:aws:s3:::pg-backups",
+                                           "arn:aws:s3:::documentos",
+                                           "arn:aws:s3:::evidencias"
+                                       ],
+                          "Action":  [
+                                         "s3:ListBucket",
+                                         "s3:GetBucketLocation",
+                                         "s3:ListBucketVersions"
+                                     ]
+                      },
+                      {
+                          "Effect":  "Allow",
+                          "Resource":  [
+                                           "arn:aws:s3:::pg-backups/*",
+                                           "arn:aws:s3:::documentos/*",
+                                           "arn:aws:s3:::evidencias/*"
+                                       ],
+                          "Action":  [
+                                         "s3:GetObject",
+                                         "s3:GetObjectVersion"
+                                     ]
+                      }
+                  ]
+}

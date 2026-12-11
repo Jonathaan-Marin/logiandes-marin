@@ -1,0 +1,19 @@
+[Unit]
+Description=LogiAndes MinIO Distributed Storage
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor=/mnt/minio/data
+
+[Service]
+User=minio
+Group=minio
+EnvironmentFile=/etc/default/minio
+ExecStart=/usr/local/bin/minio server --address :9000 --console-address :9001 --certs-dir /etc/minio/certs $MINIO_VOLUMES
+Restart=on-failure
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

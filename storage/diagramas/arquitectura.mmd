@@ -1,0 +1,62 @@
+flowchart TB
+    ADMIN["Administrador"]
+
+    subgraph AWS["AWS us-east-2 - VPC 10.4.0.0/16"]
+
+        subgraph PUBLICA["Subred publica"]
+            BASTION["Bastion SSH"]
+        end
+
+        subgraph PRIVADAS["Subredes privadas"]
+            PG["PostgreSQL 16 + pgBackRest"]
+
+            subgraph KMS["Servidor de claves"]
+                KES["KES :7373"]
+                VAULT["Vault Raft :8200"]
+                VD["EBS Vault 5 GiB"]
+
+                KES -->|HTTPS AppRole| VAULT
+                VAULT --- VD
+            end
+
+            subgraph MINIO["MinIO distribuido EC:2"]
+                M1["MinIO 01"]
+                M2["MinIO 02"]
+                M3["MinIO 03"]
+                M4["MinIO 04"]
+
+                D1["EBS 10 GiB"]
+                D2["EBS 10 GiB"]
+                D3["EBS 10 GiB"]
+                D4["EBS 10 GiB"]
+
+                M1 --- D1
+                M2 --- D2
+                M3 --- D3
+                M4 --- D4
+
+                M1 <-->|TLS| M2
+                M2 <-->|TLS| M3
+                M3 <-->|TLS| M4
+                M4 <-->|TLS| M1
+                M1 <-->|TLS| M3
+                M2 <-->|TLS| M4
+            end
+
+            PG -->|S3 HTTPS 9000| M1
+
+            M1 -->|mTLS| KES
+            M2 -->|mTLS| KES
+            M3 -->|mTLS| KES
+            M4 -->|mTLS| KES
+        end
+
+        BASTION -. SSH .-> PG
+        BASTION -. SSH .-> KES
+        BASTION -. SSH .-> M1
+        BASTION -. SSH .-> M2
+        BASTION -. SSH .-> M3
+        BASTION -. SSH .-> M4
+    end
+
+    ADMIN -->|SSH| BASTION
